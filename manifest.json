@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Ruta 120210 · Control de Cobros",
-  "short_name": "Ruta 120210",
-  "description": "Control personal de cobros de la ruta 120210",
+  "name": "Ruta 120205 · Control de Cobros",
+  "short_name": "Ruta 120205",
+  "description": "Control personal de cobros de la ruta 120205",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

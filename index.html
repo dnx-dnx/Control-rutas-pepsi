@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b74ff">
 <link rel="manifest" href="manifest.json">
-<title>Control de Rutas · 120209</title>
+<title>Control de Rutas · 120205</title>
 
 <style>
 :root {
@@ -589,7 +589,7 @@ body.auth-locked #authGate { display: flex; }
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <form class="auth-card" onsubmit="return unlockRoute(event)">
-    <h2 id="authTitle">Control de Rutas · 120209</h2>
+    <h2 id="authTitle">Control de Rutas · 120205</h2>
     <p>Ingresa la contraseña para ver la información de la ruta.</p>
     <input id="authPassword" type="password" inputmode="numeric"
       autocomplete="current-password" placeholder="Contraseña"
@@ -601,13 +601,13 @@ body.auth-locked #authGate { display: flex; }
 
 <header>
   <div class="title-line">
-    <h1 id="routeTitle">Control de Rutas · 120209</h1>
+    <h1 id="routeTitle">Control de Rutas · 120205</h1>
     <button class="title-edit" onclick="editRouteTitle()" aria-label="Editar título">✏️</button>
   </div>
 
   <div class="sub">
-    <span id="clientCountLabel">39</span> clientes ·
-    <span id="routeLabel">Ruta 120209</span> · 04/11/2026
+    <span id="clientCountLabel">71</span> clientes ·
+    <span id="routeLabel">Ruta 120205</span> · 01/12/2026
   </div>
 
   <button class="summary-toggle" onclick="toggleGeneralData()">
@@ -620,8 +620,8 @@ body.auth-locked #authGate { display: flex; }
 
   <div class="summary">
     <div class="box">
-      <b>315.450</b>
-      <span>Cajas físicas · Ruta 120209</span>
+      <b>314.245</b>
+      <span>Cajas físicas · Ruta 120205</span>
     </div>
 
     <div class="box">
@@ -636,7 +636,7 @@ body.auth-locked #authGate { display: flex; }
     </div>
 
     <div class="box">
-      <b id="count">0/39</b>
+      <b id="count">0/71</b>
       <span>Clientes cobrados</span>
     </div>
 
@@ -646,7 +646,7 @@ body.auth-locked #authGate { display: flex; }
     </div>
 
     <div class="box">
-      <b id="pending">39</b>
+      <b id="pending">71</b>
       <span>Pendientes</span>
     </div>
 
@@ -730,10 +730,10 @@ body.auth-locked #authGate { display: flex; }
 
 const ROUTE_AUTH_PASSWORD = "2425";
 const ROUTE_TITLE_KEY = "control_rutas_display_title";
-const DEFAULT_ROUTE_TITLE = "Control de Rutas · 120209";
-const ROUTE_ID = "120209";
-const ROUTE_DATE = "2026-11-04";
-const TOTAL_BOXES = 315.450;
+const DEFAULT_ROUTE_TITLE = "Control de Rutas · 120205";
+const ROUTE_ID = "120205";
+const ROUTE_DATE = "2026-12-01";
+const TOTAL_BOXES = 314.245;
 
 const STORAGE_KEYS = {
   clients: "ruta-" + ROUTE_ID + "_clientes",
@@ -751,44 +751,77 @@ const LEGACY_KEYS = {
 };
 
 const CLIENTS = [
-  {c:"0001371374",name:"RANCHO DON MONCHO",place:"San Cristobal Verap",boxes:5.799},
-  {c:"0001053999",name:"SERVICENTRO M.P.M. S.A",place:"San Cristobal Verap",boxes:5.909},
-  {c:"0001289460",name:"TIENDA EL SHADAI",place:"San Cristobal Verap",boxes:7.000},
-  {c:"0001448668",name:"TIENDA EL CRUCE CRUCE",place:"Cobán",boxes:2.000},
-  {c:"0001279623",name:"PRODUCTOS JGJ",place:"San Cristobal Verap",boxes:2.583},
-  {c:"0001451555",name:"TIENDA ANAHI",place:"Cobán",boxes:11.083},
-  {c:"0001178520",name:"TIENDA CRISTIAN",place:"San Cristobal Verap",boxes:11.500},
-  {c:"0001291384",name:"MINI MARKET MIRNA ROSALIA SURA",place:"San Cristobal Verap",boxes:3.500},
-  {c:"0001076185",name:"TIENDA LA SELECTA",place:"San Cristobal Verap",boxes:7.499},
-  {c:"0001340741",name:"TIENDA ROXANA",place:"San Cristobal Verap",boxes:44.000},
-  {c:"0001054000",name:"TIENDA Y PELUQUERIA EL TEXANO",place:"San Cristobal Verap",boxes:2.000},
-  {c:"0001448242",name:"FLORY",place:"Cobán",boxes:5.542},
-  {c:"0001191936",name:"TIENDA MARY OSWALDO POP SIS",place:"San Cristobal Verap",boxes:20.625},
-  {c:"0001404032",name:"TDA EL MOLINO",place:"San Cristobal Verap",boxes:13.000},
-  {c:"0001451366",name:"TIENDA YANETH",place:"Cobán",boxes:3.500},
-  {c:"0001189420",name:"TIENDA ANAI",place:"San Cristobal Verap",boxes:11.625},
-  {c:"0001366623",name:"SUPER MARKET DAVID",place:"San Cristobal Verap",boxes:4.000},
-  {c:"0001340049",name:"DISTRIBUIDORA PANA MIRIAM ARAC",place:"San Cristobal Verap",boxes:44.000},
-  {c:"0001288567",name:"TIENDA LA SELECTA 2",place:"San Cristobal Verap",boxes:2.500},
-  {c:"0001158604",name:"chupadero ver para creer",place:"San Cristobal Verap",boxes:2.000},
-  {c:"0001374676",name:"TIENDA JIREH",place:"San Cristobal Verap",boxes:5.750},
-  {c:"0001342789",name:"tienda nahomy",place:"San Cristobal Verap",boxes:11.625},
-  {c:"0001338765",name:"ABARROTERIA LA BENDICION",place:"San Cristobal Verap",boxes:2.000},
-  {c:"0001053752",name:"TIENDA MARISOL",place:"San Cristobal Verap",boxes:3.167},
-  {c:"0001284390",name:"MICELANIA LA EXCLUSIVA",place:"San Cristobal Verap",boxes:3.167},
-  {c:"0001440368",name:"MATIAS",place:"Cobán",boxes:7.250},
-  {c:"0001448423",name:"LA BENDICION",place:"Cobán",boxes:3.000},
-  {c:"0001342783",name:"tienda xechiley",place:"San Cristobal Verap",boxes:6.667},
-  {c:"0001273407",name:"TIENDA MARIBEL",place:"San Cristobal Verap",boxes:29.583},
-  {c:"0001429993",name:"TIENDA DONA ELSA",place:"San Cristobal Verap",boxes:6.000},
-  {c:"0001053823",name:"ROSA GUE",place:"San Cristobal Verap",boxes:15.000},
-  {c:"0001429994",name:"TIENSA SANTA INEZ",place:"San Cristobal Verap",boxes:1.999},
-  {c:"0001452289",name:"TIENDA GUADALUPE",place:"Cobán",boxes:10.000},
-  {c:"0001198277",name:"TIENDA LA SURTIDORA",place:"San Cristobal Verap",boxes:14.915},
-  {c:"0001063342",name:"TIENDA AMALIA 2",place:"San Cristobal Verap",boxes:14.875},
-  {c:"0001198555",name:"TIENDA LEO",place:"Cobán",boxes:4.500},
-  {c:"0001452519",name:"TIENDA RUSIBELI",place:"Cobán",boxes:3.000},
-  {c:"0001371328",name:"TIENDA ROSITA",place:"Cobán",boxes:9.875}
+  {c:"0001055127",name:"PACA FLORY",place:"COL CHICHOCHOC 1 CA 2-02 Z. 12 COBAN",boxes:3.250},
+  {c:"0001055178",name:"TIENDA MARY",place:"ALD CHIVENCORRAL FRENTE AL COBAN",boxes:2.000},
+  {c:"0001127451",name:"TIENDA SAN PABLO MARGARITA MAC",place:"COL SAN PABLO 1 AV ZONA 5 COBAN",boxes:1.749},
+  {c:"0001386340",name:"TIENDA LA PROMESA",place:"COLONIA SAN PABLO ZONA 5 ALTA VERAPAZ",boxes:1.000},
+  {c:"0001127447",name:"TIENDA VIOLETA",place:"COL PETET CHIXIC A LA ZONA COBAN",boxes:2.000},
+  {c:"0001451620",name:"TIENDA NINET",place:"COLONIA SAN PABLO ALTA VERAPAZ",boxes:2.499},
+  {c:"0001451870",name:"ALICIA CU",place:"COLONIA SAN PABLO ATRAS DE",boxes:2.082},
+  {c:"0001163390",name:"TIENDA GABRIEL ENRIQUE PACAY",place:"COMUNIDAD PETET CHIXIC COBAN",boxes:4.000},
+  {c:"0001451950",name:"TIENDA Y TORTILLERIA ZULY",place:"COLONIA PETET COBAN ALTA VERAPAZ",boxes:3.000},
+  {c:"0001273129",name:"TIENDA MI CASITA",place:"ENTRADA A CREOMPAZ COBAN A.V.",boxes:2.500},
+  {c:"0001342839",name:"TIENDA MARLEN",place:"ZONA 12 COBAN",boxes:1.999},
+  {c:"0001267852",name:"TIENDA LA SURTIDORA",place:"16 AVENIDA PETET CHIXIC ZONA 12",boxes:6.000},
+  {c:"0001451445",name:"TIENDA WARLIN",place:"COLONIA PETET COBAN ALTA VERAPAZ",boxes:3.166},
+  {c:"0001294565",name:"TIENDA NETITO",place:"COMUNIDAD PETET CHIXIC ZONA 12",boxes:8.250},
+  {c:"0001070085",name:"TIENDA LA ECONOMICA",place:"COMUNIDAD PETET ATRAS PISTA ZONA 12 COBAN",boxes:5.375},
+  {c:"0001180970",name:"GALERA CATY",place:"COMUNIDAD PETET CHIXIC ATRAS DE",boxes:2.000},
+  {c:"0001191942",name:"TIENDA YESHUA",place:"COOPERATIVA SACAM COBAN",boxes:7.125},
+  {c:"0001342795",name:"TIENDA LA MISERICORDIA",place:"PETET CHIXIC ZONA 12",boxes:4.042},
+  {c:"0001054975",name:"TIENDA NATALIA",place:"COL PETET CHIXIC A UN COSTADO DE",boxes:7.501},
+  {c:"0001452230",name:"TIENDA CONCEPCION",place:"ALDEA PETET COBAN ALTA VERAPAZ",boxes:8.834},
+  {c:"0001055073",name:"TIENDA MARGARITA",place:"COL PETET CHIXIC CAMPO DE FOOTBALL COBAN",boxes:16.000},
+  {c:"0001055395",name:"TIENDA LA BENDICION",place:"CALLE PRINCIPAL ZONA 12 COMUNIDAD COBAN",boxes:11.500},
+  {c:"0001386354",name:"TIENDA SANDRITA",place:"17 AV PETET CHIXIC FRENTE A BLO",boxes:10.167},
+  {c:"0001162307",name:"TIENDA MARY",place:"FINCA COOPERATIVA CHICOJ COBAN",boxes:1.750},
+  {c:"0001055094",name:"TIENDA MARTITA",place:"COOPERATIVA CHICOJ COBAN",boxes:4.375},
+  {c:"0001452426",name:"TIENDA LA NUEVA",place:"COLONIA LA ESPERANZA ZONA 2 ALTA VERAPAZ",boxes:10.500},
+  {c:"0001452056",name:"TIENDA LA BENDICION",place:"COLONIA PETET ALTA VERAPAZ",boxes:0.500},
+  {c:"0001405945",name:"TIENDA EL CAMPO PETET",place:"16 AVENIDA ZONA 12 COLONIA PETET",boxes:1.417},
+  {c:"0001452379",name:"TIENDA EL JARDIN",place:"COLONIA MUNICIPAL PETET ZONA 1 ALTA VERAPAZ",boxes:2.000},
+  {c:"0001365284",name:"TIENDA LA ESPERANZA",place:"COLONIA NUEVA ESPERANZA ZONA 12 COBAN",boxes:11.208},
+  {c:"0001175252",name:"TIENDA LA BENDICION 4",place:"16 AVENIDA 4-20 ZONA 12 COBAN",boxes:7.209},
+  {c:"0001451553",name:"TIENDA GAUDY",place:"COLONIA LA ESPERANZA DESPUES",boxes:3.000},
+  {c:"0001134440",name:"TIENDA JULISSA ERICKA JOHANA M",place:"COL LA ESPERANZA SEC 4 LOT 884 COBAN",boxes:2.333},
+  {c:"0001365199",name:"TIENDA MISHEL",place:"COLONIA NUEVA ESPERANZA",boxes:2.458},
+  {c:"0001054987",name:"TIENDA ALESSA",place:"COL LA ESPERANZA CALLE PRINCIPAL COBAN",boxes:2.000},
+  {c:"0001422663",name:"ALEJANDRITA CHIRREMESCHE",place:"CHIRREMESCHE ZONA 12 COBAN",boxes:1.958},
+  {c:"0001386339",name:"TIENDA LA FE",place:"SACHAMACH ZONA 12 EL ESFUERZO 2 ALTA VERAPAZ",boxes:5.000},
+  {c:"0001452130",name:"TIENDA DON COMANCHE",place:"SACHAMACH DESPUES DE TIENDA",boxes:1.749},
+  {c:"0001452205",name:"TIENDA LA ESTRELLA",place:"ALDEA CHUCUCHAC ALTA VERAPAZ",boxes:1.000},
+  {c:"0001221702",name:"MINI MERCADO TORRE FUERTE",place:"KM 206 RUTA A COBAN VUELTA D",boxes:1.250},
+  {c:"0001054690",name:"TIENDA VISTA HERMOSA",place:"COMUNIDAD CHICHAIC CARRETERA A COBAN",boxes:3.500},
+  {c:"0001232742",name:"RHINO MARKET",place:"KM 207 CHICHAIC RUTA A GUATEMALA",boxes:5.082},
+  {c:"0001055108",name:"TIENDA BUEN SAMARITANO",place:"CALLE PRINCIPAL KM 210 LOCAL 9 COBAN",boxes:1.250},
+  {c:"0001386563",name:"VENTAS DE CARNES",place:"11 CALLE 3 1-63 A ZONA 12 ALTA VERAPAZ",boxes:3.333},
+  {c:"0001405260",name:"SUPERTIENDA MARY MAYRA LEONARD",place:"ZONA 12 COBAN RUTA SANTA CRUZ ALTA VERAPAZ",boxes:3.500},
+  {c:"0001451086",name:"INVERSIONES OCCIDENTAL S. A",place:"COMUNIDAD SACHAMACH CARLOS IV COBAN",boxes:5.167},
+  {c:"0001438335",name:"TIENDA LA BENDICION",place:"CIUDAD COBAN",boxes:3.750},
+  {c:"0001373036",name:"TIENDA COBAN",place:"ZONA 12 LOTIFICACION CARLOS V",boxes:1.542},
+  {c:"0001367655",name:"TIENDA LA BENDICION",place:"CARLOS V",boxes:5.000},
+  {c:"0001308134",name:"TIENDA CRISTY",place:"6A. 9-03 COLONIA EL ESFUERZO 1",boxes:3.500},
+  {c:"0001452277",name:"TIENDA ESMERALDA",place:"FRENTE AL PARQUE INFANTIL ALTA VERAPAZ",boxes:1.999},
+  {c:"0001391941",name:"TDA CHINITA RUMIANDO PU UZ",place:"COLONIA EL ESFUERZO NO. 1 COBAN",boxes:3.000},
+  {c:"0001055184",name:"TIENDA ESCORPION",place:"COL EL ESFUERZO 7 AV 8-86 ZONA 12 COBAN",boxes:4.000},
+  {c:"0001287313",name:"TIENDA JOSEFINA",place:"7 AVENIDA COLONIA EL ESFUERZO",boxes:1.250},
+  {c:"0001165993",name:"TIENDA LOPEZ SAMUEL LOPEZ",place:"6 AV ESFUERZO 1 ZONA 12 COBAN",boxes:1.501},
+  {c:"0001451791",name:"TIENDA KATY",place:"COLONIA EL ESFUERZO 1 FRENTE A",boxes:4.000},
+  {c:"0001451949",name:"TIENDA Y TORTILLERIA MARY",place:"ESFUERZO 2 FRENTE A LA",boxes:3.000},
+  {c:"0001128298",name:"TIENDA CHICKY",place:"10 AVENIDA 6-09 ZONA 12 COBAN",boxes:3.500},
+  {c:"0001339318",name:"TIENDA ALTENSE",place:"COLONIA EL ESFUERZO 2 ZONA 12",boxes:5.000},
+  {c:"0001198427",name:"TIENDA CINTIAS",place:"12 AVENIDA 6-39 ZONA 12 LOTE 93 COBAN",boxes:3.501},
+  {c:"0001303976",name:"TIENDA LOPEZ",place:"COLONIA EL ESFUERZO 2 ZONA 12",boxes:3.917},
+  {c:"0001076077",name:"TIENDA MILAGRO",place:"4 CALLE COLONIA CHIVENCORAL ZONA 12 COBAN",boxes:8.583},
+  {c:"0001364656",name:"TIENDA EDEN",place:"11 AV CHIVENCORRAL ZONA 12",boxes:1.667},
+  {c:"0001424557",name:"GRANJERO COBAN ALTA VERAPAZ 518",place:"COLONIA EL ESFUERZO 2 ZONA 12",boxes:9.000},
+  {c:"0001328280",name:"MULTINVERSIONES SAN MIGUEL SOC",place:"12 AV ZONA 12 COBAN ALTA VERAPAZ",boxes:13.000},
+  {c:"0001055008",name:"TIENDA DANIELITO",place:"3C 12-07 ZONA 12 COL ESFUERZO 2 COBAN",boxes:4.332},
+  {c:"0001321231",name:"TIENDA SHALOM",place:"CALLE PRINCIPAL COLONIA EL ESFUERZO",boxes:10.000},
+  {c:"0001452055",name:"TIENDA LA BENDICION",place:"COLONIA ALTA VERAPAZ",boxes:3.500},
+  {c:"0001314688",name:"TIENDA OLGA",place:"3 AVENIDA COLONIA PETET ZONA 12",boxes:2.000},
+  {c:"0001452011",name:"TIENDA Y COMEDOR MARY",place:"CALLE PRINCIPAL FRENTE A LA",boxes:2.500},
+  {c:"0001439831",name:"ABARROTERIA LA PISTA",place:"COBAN ZONA 12 FRENTE A LA PISTA",boxes:13.625}
 ];
 
 let collectors = ["Cobrador 1","Cobrador 2","Cobrador 3"];
